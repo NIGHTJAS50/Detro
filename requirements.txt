@@ -1,0 +1,7 @@
+# Detro uses only the Python standard library — no pip packages required.
+# External CLI tools it orchestrates (installed by install.sh):
+#   aircrack-ng suite (airmon-ng, airodump-ng, aireplay-ng, aircrack-ng)
+#   hcxtools (hcxdumptool, hcxpcapngtool)   [PMKID]
+#   reaver / bully / wash                   [WPS]
+#   hashcat                                 [GPU cracking]
+#   iw, ip, tshark

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Detro launcher — runs the installed package. Needs root for monitor mode.
+set -euo pipefail
+INSTALL_DIR="${DETRO_HOME:-/opt/detro}"
+if [[ -d "$INSTALL_DIR/detro" ]]; then
+  exec python3 "$INSTALL_DIR/run.py" "$@"
+else
+  # running from a source checkout: resolve the package root and run from there
+  HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+  cd "$HERE"
+  exec python3 -m detro "$@"
+fi

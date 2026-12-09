@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Detro runtime output (never commit captures/credentials)
+.detro/
+loot/
+*.pcap
+*.pcapng
+*.cap
+*.hccapx
+*.22000
+*.potfile
+detro-work/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
