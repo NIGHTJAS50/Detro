@@ -139,8 +139,10 @@ def scan(mon, duration, band="bg", channel=None):
         except OSError: pass
     prefix = str(config.WORK_DIR / "scan")
 
-    cmd = ["airodump-ng", "--write", prefix, "--output-format", "csv",
-           "--write-interval", "1", mon]
+    # --ignore-negative-one works around the rtl8xxxu "fixed channel -1" bug
+    # that otherwise breaks channel hopping (0 APs seen) on RTL8188/8192 cards.
+    cmd = ["airodump-ng", "--ignore-negative-one", "--write", prefix,
+           "--output-format", "csv", "--write-interval", "1", mon]
     if channel:
         cmd[1:1] = ["-c", str(channel)]
     elif band:

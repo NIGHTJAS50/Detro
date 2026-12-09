@@ -65,7 +65,7 @@ def capture_handshake(mon, target, times):
         except OSError: pass
 
     dump, log = _popen(
-        ["airodump-ng", "-c", str(target.channel), "--bssid", target.bssid,
+        ["airodump-ng", "--ignore-negative-one", "-c", str(target.channel), "--bssid", target.bssid,
          "-w", prefix, "--output-format", "pcap", mon],
         f"hs_{target.bssid.replace(':','')}.log")
 
@@ -173,7 +173,7 @@ def attack_wep(mon, target, times):
         try: os.remove(old)
         except OSError: pass
     dump, dlog = _popen(
-        ["airodump-ng", "-c", str(target.channel), "--bssid", target.bssid,
+        ["airodump-ng", "--ignore-negative-one", "-c", str(target.channel), "--bssid", target.bssid,
          "-w", prefix, "--output-format", "pcap", mon],
         f"wep_{target.bssid.replace(':','')}.log")
     # associate + replay
